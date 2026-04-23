@@ -36,24 +36,14 @@ class SummarizerMixin(BaseMixin):
         enable_embed_message: bool = False,
         summary_prompt: str = SUMMARY_CONTENT_PROMPT_ZH,
     ):
-        message_history: MessageSet = self.memory.load_message_set_from_memory()
-        message_history.messages.append(UserMessage(content=summary_prompt))
-        assistant_answer: BaseMessage = self.llm.predict(message_history)
-        if enable_embed_message:
-            self.embed_message(assistant_answer, message_history)
-        return assistant_answer.content
+        pass
 
     def summary_topic(
         self,
         enable_embed_message: bool = False,
         summary_topic_prompt: str = SUMMARY_TOPIC_PROMPT_ZH,
     ):
-        message_history: MessageSet = self.memory.load_message_set_from_memory()
-        message_history.messages.append(UserMessage(content=summary_topic_prompt))
-        assistant_answer: BaseMessage = self.llm.predict(message_history)
-        if enable_embed_message:
-            self.embed_message(assistant_answer, message_history)
-        return assistant_answer.content
+        pass
 
 
 class TranslatorMixin(BaseMixin):
@@ -73,16 +63,7 @@ class TranslatorMixin(BaseMixin):
         Returns:
             the country official language you choose
         """
-        message_history: MessageSet = self.memory.load_message_set_from_memory()
-        message_history.messages.append(
-            UserMessage(
-                content=f"{prompt}. Please answer question using {country} official language. "  # noqa: E501
-            )
-        )
-        assistant_answer: BaseMessage = self.llm.predict(message_history)
-        if enable_embed_message:
-            self.embed_message(assistant_answer, message_history)
-        return assistant_answer.content
+        pass
 
 
 class DeriveHistoryMessageMixin(BaseMixin):
@@ -90,7 +71,7 @@ class DeriveHistoryMessageMixin(BaseMixin):
 
     def get_history(self) -> List[dict]:
         """get history conversation from memory"""
-        return self.memory.load_message_set_from_memory().listdict_messages
+        pass
 
     def export_message_to_markdown(
         self, output_type: str = "text", file_path: str = "output.md"
@@ -105,26 +86,7 @@ class DeriveHistoryMessageMixin(BaseMixin):
         Returns:
             string type conversation in markdown format
         """
-        message_history: List[dict] = self.get_history()
-
-        ret = "# Chat record\n"
-        for message in message_history:
-            role = message.get("preset_roles")
-            content = message.get("content").replace('"', '\\"')
-            if role == "assistant":
-                ret += f"## Bot said\n\n{content}\n\n"
-            else:
-                ret += f"## You said\n\n{content}\n\n"
-        if output_type == "text":
-            return ret
-        elif output_type == "file":
-            with open(file_path, "w", encoding="utf-8") as f:
-                f.write(ret)
-        else:
-            raise ValueError(
-                "Invalid output destination specified. Please choose either 'text' or 'file'."  # noqa: E501
-            )
-        return ret
+        pass
 
 
 class StorageHistoryMessageMixin(BaseModel):

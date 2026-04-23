@@ -36,11 +36,7 @@ class FileChatMemory(BaseChatMemory):
 
     @validator("file_path", always=True)
     def init_cache(cls, file_path: Optional[str]) -> Optional[str]:
-        if not file_path:
-            return None
-
-        cls.cache = CushyOrmCache(file_path)
-        return file_path
+        pass
 
     def load_message_set_from_memory(
         self, recently_n: Optional[int] = None

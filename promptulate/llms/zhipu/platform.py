@@ -28,12 +28,7 @@ T = TypeVar("T", bound=BaseModel)
 
 
 def parse_content(chunk) -> (str, str):
-    try:
-        ret_data = json.loads(chunk.replace("data: ", ""))
-    except JSONDecodeError:
-        return None, None
-    content: Optional[str] = ret_data["choices"][0]["delta"]["content"]
-    return content, ret_data
+    pass
 
 
 class ZhiPu(BaseLLM, ABC):
@@ -58,13 +53,10 @@ class ZhiPu(BaseLLM, ABC):
     def api_key(self):
         """Select api key to use. private_api_key, openai_api_key, key_pool key is
         optional."""
-        if self.enable_private_api_key and self.private_api_key != "":
-            return self.private_api_key
-        return os.environ["ZHIPUAI_API_KEY"]
+        pass
 
     def set_private_api_key(self, value: str):
-        self.enable_private_api_key = True
-        self.private_api_key = value
+        pass
 
     def generate_token(self, api_key: str, exp_seconds: int):
         try:

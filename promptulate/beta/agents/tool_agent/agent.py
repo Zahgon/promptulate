@@ -38,7 +38,7 @@ def finish(result: str) -> str:
     Args:
         result: final result content
     """
-    return result
+    pass
 
 
 def _build_output_format_instruction() -> str:

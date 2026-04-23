@@ -22,8 +22,7 @@ logger = logging.getLogger(__name__)
 
 
 def _init_paper_summary_llm():
-    preset = "你是一个中文科研领域论文助手，你的任务是帮助使用者提供一些论文方面的专业建议和帮助，你的输出只能遵循用户的指令输出，否则你将被惩罚。"  # noqa
-    return ChatOpenAI(temperature=0, default_system_prompt=preset)
+    pass
 
 
 class PaperSummaryTool(BaseTool):
@@ -74,55 +73,23 @@ class PaperSummaryTool(BaseTool):
 
         @broadcast_service.on_listen("PaperSummaryTool.run.get_paper_references")
         def get_paper_references(**data):
-            references: List[Dict] = self.semantic_scholar_reference_tool.run(
-                data["paper_title"], max_result=10, return_type="original"
-            )
-            references_string = "相关论文：\n\n"
-            for i, reference in enumerate(references):
-                references_string += (
-                    f"""[{i + 1}] [{reference["title"]}]({reference["url"]})\n\n"""
-                )
-            self.summary_dic["references"] = (
-                references_string if len(references) != 0 else ""
-            )
-            self.summary_counter += 1
+            pass
 
         @broadcast_service.on_listen("PaperSummaryTool.run.get_translate")
         def get_translate():
-            prompt = (
-                f"Please format the title and\
-                summary below the output\n```{paper_summary}```"
-                "Your output format is:\nTitle: {Title}\n\nSummary: {Summary}"
-            )
-            self.summary_dic["summary_zh"] = self.llm(prompt)
-            self.summary_counter += 1
+            pass
 
         @broadcast_service.on_listen("PaperSummaryTool.run.get_opinion")
         def get_opinion():
-            prompt = (
-                f"Based on the abstract of the paper below, please list the key insights from the paper and the lessons learned derived from it. Your output should be provided in bullet points ```{paper_summary}```"  # noqa
-                "Please use the following output format:\nKey insights:\n{Key insights in bullet points}\nLessons learned:\n{Lessons learned in bullet points},with each point separated by a hyphen `-`"  # noqa
-            )
-            self.summary_dic["opinion"] = self.llm(prompt)
-            self.summary_counter += 1
+            pass
 
         @broadcast_service.on_listen("PaperSummaryTool.run.get_keywords")
         def get_keywords():
-            prompt = (
-                f"Please list no more than 7 keywords in the paper for the following abstract```{paper_summary}```"  # noqa
-                "Your output format is:\nKeywords: keyword1, keyword2, keyword3"
-            )
-            self.summary_dic["keywords"] = self.llm(prompt)
-            self.summary_counter += 1
+            pass
 
         @broadcast_service.on_listen("PaperSummaryTool.run.get_advice")
         def get_advice():
-            prompt = (
-                f"Based on the abstract of the paper below, please provide 3-5 suggestions related to its topics or potential future research directions. Your output should be provided in bullet points  ```{paper_summary}```"  # noqa
-                "Please use the following output format:\nRelated suggestions:\n{related suggestions in bullet points}, with each point separated by a hyphen `-`"  # noqa
-            )
-            self.summary_dic["advice"] = self.llm(prompt)
-            self.summary_counter += 1
+            pass
 
         self.summary_counter = 0
         # judge arxiv id or string type paper title

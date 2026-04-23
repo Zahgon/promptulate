@@ -124,8 +124,7 @@ class OpenAIKeyPool(BaseModel):
     def set(self, keys: List[Dict[str, str]]):
         """Set list of key to cache, you can see parameter description from
         `_parse_openai_keys()`"""
-        self.cache.set(_parse_openai_keys(keys))
-        logger.info("[promptulate] OpenAIKeyPool set key successfully.")
+        pass
 
     def add(self, keys: List[Dict[str, str]]):
         """add list of keys to cache, you can see parameter description from
@@ -144,14 +143,10 @@ class OpenAIKeyPool(BaseModel):
         self.cache.delete(openai_key)
 
     def get_num(self, model: str) -> int:
-        return len(self.cache.query(OpenAIKey).filter(model=model).all())
+        pass
 
     def all(self) -> List[Dict]:
-        results = []
-        openai_keys = self.cache.query(OpenAIKey).all()
-        for openai_key in openai_keys:
-            results.append(openai_key.__dict__)
-        return results
+        pass
 
 
 def export_openai_key_pool(keys: List[Dict[str, str]]):
@@ -159,5 +154,4 @@ def export_openai_key_pool(keys: List[Dict[str, str]]):
 
 
 def add_key_to_key_pool(keys: List[Dict[str, str]]):
-    openai_key_pool = OpenAIKeyPool()
-    openai_key_pool.add(keys)
+    pass

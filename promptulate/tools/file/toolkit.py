@@ -52,6 +52,4 @@ class FileToolKit(BaseToolKit):
                 )
 
     def get_tools(self) -> List[ToolTypes]:
-        if self.modes:
-            return [TOOL_MAPPER[mode](self.root_dir) for mode in self.modes]
-        return [tool(self.root_dir) for tool in TOOL_MAPPER.values()]
+        pass

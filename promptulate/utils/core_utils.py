@@ -53,20 +53,7 @@ def import_string(dotted_path):
     Returns:
         Class corresponding to dotted path.
     """
-    try:
-        module_path, class_name = dotted_path.rsplit(".", 1)
-    except ValueError as err:
-        raise ImportError("%s doesn't look like a module path" % dotted_path) from err
-
-    module = import_module(module_path)
-
-    try:
-        return getattr(module, class_name)
-    except AttributeError as err:
-        raise ImportError(
-            'Module "%s" does not define a "%s" attribute/class'
-            % (module_path, class_name)
-        ) from err
+    pass
 
 
 def listdict_to_string(
@@ -96,7 +83,7 @@ def generate_unique_id() -> str:
 
 
 def generate_run_id() -> str:
-    return generate_unique_id()
+    pass
 
 
 def generate_conversation_id() -> str:
@@ -144,34 +131,19 @@ def get_default_storage_path(module_name: str = "") -> str:
 
 def hint(fn):
     @wraps(fn)
-    def wrapper(*args, **kwargs):
-        ret = fn(*args, **kwargs)
-        logger.debug(f"function {fn.__name__} is running now")
-        return ret
-
-    return wrapper
+    pass
 
 
 def record_time():
     def decorator(fn: Callable) -> Callable:
-        def wrapper(*args, **kwargs) -> Callable:
-            start_time = time.time()
-            ret = fn(*args, **kwargs)
-            duration = time.time() - start_time
-            logger.debug(f"[pne timer] <{fn.__name__}> run {duration}s")
-            return ret
-
-        return wrapper
+        pass
 
     return decorator
 
 
 def delete_cache(specified_module: str = None):
     """Delete cache or specified cache module"""
-    cache_path = get_default_storage_path("cache")
-    if specified_module:
-        cache_path = f"{cache_path}/{specified_module[:2]}"
-    shutil.rmtree(cache_path)
+    pass
 
 
 cache = CushyOrmCache(get_default_storage_path("cache"))

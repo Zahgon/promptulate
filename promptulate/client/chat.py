@@ -66,10 +66,7 @@ def get_user_input() -> Optional[str]:
 
 
 def get_user_openai_api_key():
-    import os
-
-    api_key = questionary.password("Please enter your OpenAI API Key: ").ask()
-    os.environ["OPENAI_API_KEY"] = api_key
+    pass
 
 
 def simple_chat(llm: BaseLLM):

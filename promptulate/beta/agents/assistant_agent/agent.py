@@ -72,28 +72,18 @@ class AssistantAgent(BaseAgent):
     @property
     def current_task(self) -> Optional[uacp.Task]:
         """Get the current task, return None if no task is running."""
-        if self.current_task_id is None:
-            return None
-
-        return self.uacp_agent.db.get_task(self.current_task_id)
+        pass
 
     @property
     def current_plan(self) -> Optional[Plan]:
         """Get the current plan. Every step has a current plan stored in
         additional_properties."""
-        if self.current_task is None:
-            return None
-
-        _: dict = self.current_task.steps[-1].additional_properties.get("current_plan")
-        return Plan.parse_obj(_)
+        pass
 
     @property
     def execution_steps(self) -> List[uacp.Step]:
         """Get the execution steps from the current task."""
-        if self.current_task is None:
-            return []
-
-        return [s for s in self.current_task.steps if s.name == StepTypes.EXECUTE]
+        pass
 
     def plan(self, step: uacp.Step) -> uacp.Step:
         """Plan the task and create the next step: execute.
@@ -104,25 +94,7 @@ class AssistantAgent(BaseAgent):
         Returns:
             uacp.Step: The updated plan step.
         """
-        logger.info("[Assistant Agent] Planning now.")
-
-        current_plan: Plan = operations.plan(self.llm, step.input)
-        Hook.call_hook(HookTable.ON_AGENT_PLAN, self, plan=current_plan.json())
-
-        # create next step: execute
-        task = self.uacp_agent.db.get_task(step.task_id)
-
-        self.uacp_agent.db.create_step(
-            task_id=task.task_id,
-            name=StepTypes.EXECUTE,
-            input=current_plan.tasks[0].description,
-            additional_properties=AdditionalProperties(
-                current_plan=current_plan.dict()
-            ),
-        )
-        step.output = current_plan.json()
-
-        return step
+        pass
 
     def execute(self, step: uacp.Step) -> uacp.Step:
         """Execute the plan and create the next step: revise.
@@ -133,28 +105,7 @@ class AssistantAgent(BaseAgent):
         Returns:
             uacp.Step: The updated execute step.
         """
-        logger.info("[Assistant Agent] Executing step now.")
-
-        resp: ActionResponse = operations.execute(self.tool_agent, step.input)
-
-        if self.current_plan.get_next_task() is None:
-            step.is_last = True
-            step.output = resp["action_parameters"]["content"]
-            return step
-
-        # create next step: revise
-        self.uacp_agent.db.create_step(
-            task_id=step.task_id,
-            name=StepTypes.REVISE,
-            input=resp["action_parameters"]["content"],
-            additional_properties=AdditionalProperties(
-                current_plan=self.current_plan.dict(),
-                past_steps=str(resp),
-            ),
-        )
-
-        step.output = str(resp)
-        return step
+        pass
 
     def revise(self, step: uacp.Step) -> uacp.Step:
         """Review the plan and update the plan accordingly. This behavior will decide if
@@ -166,38 +117,7 @@ class AssistantAgent(BaseAgent):
         Returns:
             uacp.Step: The updated revise step.
         """
-        logger.info("[Assistant Agent] Reviewing now.")
-
-        revised_plan: Plan = operations.revise(
-            llm=self.llm,
-            user_target=self.current_task.input,
-            original_plan=self.current_plan.json(),
-            past_steps=step.additional_properties["past_steps"],
-        )
-
-        Hook.call_hook(
-            HookTable.ON_AGENT_REVISE_PLAN, self, revised_plan=revised_plan.json()
-        )
-
-        if revised_plan.get_next_task() is None:
-            step.is_last = True
-            step.output = step.input
-            return step
-        else:
-            # create next step: execute
-            task = self.uacp_agent.db.get_task(step.task_id)
-            self.uacp_agent.db.create_step(
-                task_id=task.task_id,
-                name=StepTypes.EXECUTE,
-                input=revised_plan.get_next_task().description,
-                additional_properties=AdditionalProperties(
-                    current_plan=revised_plan.dict()
-                ),
-            )
-
-            step.output = revised_plan.json()
-
-        return step
+        pass
 
     def task_handler(self, task: uacp.Task) -> None:
         """Invoke the task and start planning.

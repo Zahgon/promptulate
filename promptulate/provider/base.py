@@ -19,5 +19,4 @@ class BaseMixin(BaseModel):
     def embed_message(
         self, cur_message: BaseMessage, message_history: MessageSet
     ) -> None:
-        message_history.messages.append(cur_message)
-        self.memory.save_message_set_to_memory(message_history)
+        pass

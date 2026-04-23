@@ -22,20 +22,7 @@ def _judge_langchain_tool_and_wrap(tool: Any) -> Tool:
     Returns:
         Optional[Tool]: The wrapped tool or None if not a langchain tool.
     """
-    try:
-        from langchain.tools.base import BaseTool as LangchainBaseTool
-
-        if isinstance(tool, LangchainBaseTool):
-            return LangchainTool(tool)
-
-        raise ValueError(f"Unknown tool type {tool}.")
-    except ImportError:
-        raise ValueError(
-            (
-                f"Error tool type {tool}, please check the tool type.",
-                "If you are using langchain tool, please install -U langchain.",
-            )
-        )
+    pass
 
 
 def _initialize_tool(tool: ToolTypes) -> Union[Tool, List[Tool]]:
@@ -48,20 +35,7 @@ def _initialize_tool(tool: ToolTypes) -> Union[Tool, List[Tool]]:
     Returns:
         Optional[Tool]: The initialized tool.
     """
-    if isinstance(tool, BaseToolKit):
-        initialized_tools = []
-        for tool in tool.get_tools():
-            initialized_tools.append(_initialize_tool(tool))
-        return initialized_tools
-
-    if isinstance(tool, BaseTool):
-        return ToolImpl.from_base_tool(tool)
-    elif isinstance(tool, Tool):
-        return tool
-    elif inspect.isfunction(tool):
-        return function_to_tool(tool)
-
-    return _judge_langchain_tool_and_wrap(tool)
+    pass
 
 
 class ToolManager:
@@ -113,15 +87,9 @@ class ToolManager:
     @property
     def tool_names(self) -> str:
         """Get all tool names."""
-        tool_names = ""
-        for tool in self.tools:
-            tool_names += f"{tool.name}, "
-        return tool_names[:-2]
+        pass
 
     @property
     def tool_descriptions(self) -> str:
         """Get all tool descriptions, including the schema if available."""
-        tool_descriptions = ""
-        for tool in self.tools:
-            tool_descriptions += json.dumps(tool.to_schema()) + "\n"
-        return tool_descriptions
+        pass

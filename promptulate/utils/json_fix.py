@@ -76,15 +76,7 @@ def errmsg_inv(e: ValueError) -> Dict[str, Any]:
 
 def record_parser_name(parser: Any) -> Any:
     def new_parser(*args: Any, **kwargs: Any) -> Any:
-        try:
-            return parser(*args, **kwargs)
-        except Exception as e:
-            if "parser" not in e.__dict__:
-                e.__dict__["parser"] = parser.__name__
-            if "parsers" not in e.__dict__:
-                e.__dict__["parsers"] = []
-            e.__dict__["parsers"].append(parser.__name__)
-            raise e
+        pass
 
     return new_parser
 

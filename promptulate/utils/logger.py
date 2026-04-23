@@ -28,9 +28,7 @@ from promptulate.utils.singleton import Singleton
 
 
 def get_log_path() -> str:
-    log_directory = get_default_storage_path("logs")
-    current_time = datetime.datetime.now().strftime("%Y%m%d")
-    return f"{log_directory}/{current_time}.log"
+    pass
 
 
 class LogManager(metaclass=Singleton):
@@ -67,14 +65,7 @@ def exception_handler(exc_type, exc_value, exc_traceback):
         exc_traceback: A traceback object encapsulating the call stack at
         the point where the exception originally occurred.
     """
-    if issubclass(exc_type, KeyboardInterrupt):
-        sys.__excepthook__(exc_type, exc_value, exc_traceback)
-        return
-
-    tb_info = "".join(traceback.format_exception(exc_type, exc_value, exc_traceback))
-    logger.error(f"Uncaught exception: {tb_info}")
-
-    sys.__excepthook__(exc_type, exc_value, exc_traceback)
+    pass
 
 
 log_manager = LogManager()

@@ -7,7 +7,7 @@ from promptulate.utils.color_print import print_text
 
 def _print_func(llm_question: str) -> None:
     """Default way to show llm question when llm using HumanFeedBackTool."""
-    print_text(f"[Agent ask] {llm_question}", "blue")
+    pass
 
 
 class HumanFeedBackTool(Tool):

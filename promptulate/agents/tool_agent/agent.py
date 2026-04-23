@@ -110,7 +110,7 @@ class ToolAgent(BaseAgent):
     @property
     def current_date(self) -> str:
         """Get the current date."""
-        return f"Current date: {time.strftime('%Y-%m-%d %H:%M:%S')}"
+        pass
 
     def _run(
         self, instruction: str, return_raw_data: bool = False, **kwargs

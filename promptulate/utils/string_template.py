@@ -5,17 +5,7 @@ from typing_extensions import Literal
 
 
 def _get_jinja2_variables(template: str) -> List[str]:
-    try:
-        from jinja2 import Environment, meta
-    except ImportError:
-        raise ImportError(
-            "jinja2 not installed, which is needed to use the jinja2_formatter. "
-            "Please install it with `pip install jinja2`."
-        )
-    env = Environment()
-    ast = env.parse(template)
-    variables = meta.find_undeclared_variables(ast)
-    return list(variables)
+    pass
 
 
 def _jinja2_format(template: str, **kwargs) -> str:
@@ -29,25 +19,7 @@ def _jinja2_format(template: str, **kwargs) -> str:
 
         https://jinja.palletsprojects.com/en/3.1.x/sandbox/
     """
-    try:
-        from jinja2.sandbox import SandboxedEnvironment
-    except ImportError:
-        raise ImportError(
-            "jinja2 not installed, which is needed to use the jinja2_formatter. "
-            "Please install it with `pip install jinja2`."
-            "Please be cautious when using jinja2 templates. "
-            "Do not expand jinja2 templates using unverified or user-controlled "
-            "inputs as that can result in arbitrary Python code execution."
-        )
-
-    # This uses a sandboxed environment to prevent arbitrary code execution.
-    # Jinja2 uses an opt-out rather than opt-in approach for sand-boxing.
-    # Please treat this sand-boxing as a best-effort approach rather than
-    # a guarantee of security.
-    # We recommend to never use jinja2 templates with untrusted inputs.
-    # https://jinja.palletsprojects.com/en/3.1.x/sandbox/
-    # approach not a guarantee of security.
-    return SandboxedEnvironment().from_string(template).render(**kwargs)
+    pass
 
 
 class StringTemplate:
@@ -71,12 +43,4 @@ class StringTemplate:
 
     def format(self, params: List[Any] = None, **kwargs) -> str:
         """Enter variables and return the formatted string."""
-        if params:
-            kwargs = {}
-            for i, param in enumerate(params):
-                kwargs.update({self.variables[i]: param})
-
-        if self.template_format == "f-string":
-            return self.template.format(**kwargs)
-        elif self.template_format == "jinja2":
-            return _jinja2_format(self.template, **kwargs)
+        pass

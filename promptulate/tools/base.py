@@ -59,13 +59,7 @@ def _validate_refined_schema(schema: Dict) -> bool:
     Returns:
         bool: True if schema is openai function call type schema, False otherwise.
     """
-    if "name" not in schema or "description" not in schema:
-        return False
-
-    if "properties" not in schema:
-        return False
-
-    return True
+    pass
 
 
 def function_to_tool_schema(func: Callable) -> Dict[str, Any]:
@@ -180,10 +174,7 @@ class Tool(ABC):
 
     def check_params(self):
         """Check parameters when initialization."""
-        if not getattr(self, "name", None) or not getattr(self, "description", None):
-            raise TypeError(
-                f"{self.__class__.__name__} required parameters 'name' and 'description'."  # noqa: E501
-            )
+        pass
 
     def run(self, *args, **kwargs):
         """run the tool including specified function and hooks"""
@@ -205,33 +196,7 @@ class Tool(ABC):
         Returns:
             dict: A dictionary representing the JSON schema of the Tool instance.
         """
-        # If there are no parameters, return the basic schema.
-        if not self.parameters:
-            return {
-                "name": self.name,
-                "description": self.description,
-            }
-
-        # If parameters are defined by a Pydantic BaseModel, convert to schema.
-        if isinstance(self.parameters, type) and issubclass(self.parameters, BaseModel):
-            return {
-                "name": self.name,
-                "description": self.description,
-                "parameters": _pydantic_to_refined_schema(self.parameters),
-            }
-
-        # If parameters are defined by a schema dictionary, validate and return it.
-        if isinstance(self.parameters, dict):
-            if not _validate_refined_schema(self.parameters):
-                raise ValueError(
-                    f"The 'parameters' dictionary for {self.__class__.__name__} does not conform to the expected schema."  # noqa: E501
-                )
-            return self.parameters
-
-        # If parameters are neither a BaseModel nor a dictionary, raise an error.
-        raise TypeError(
-            f"The 'parameters' attribute of {self.__class__.__name__} must be either a subclass of BaseModel or a dictionary representing a schema."  # noqa: E501
-        )
+        pass
 
     def _args_to_kwargs(self, *args, **kwargs) -> Dict:
         """Converts positional arguments to keyword arguments based on tool parameters.
@@ -244,18 +209,7 @@ class Tool(ABC):
         Returns:
             Dict: A dictionary containing the converted keyword arguments.
         """
-        all_kwargs = {}
-
-        if isinstance(self.parameters, dict) and "properties" in self.parameters:
-            all_kwargs.update(dict(zip(self.parameters["properties"].keys(), args)))
-        elif isinstance(self.parameters, type) and issubclass(
-            self.parameters, BaseModel
-        ):
-            all_kwargs.update(dict(zip(self.parameters.__fields__.keys(), args)))
-
-        all_kwargs.update(kwargs)
-
-        return all_kwargs
+        pass
 
 
 class ToolImpl(Tool):
@@ -361,13 +315,7 @@ def web_search(keyword: str, top_k: int = 10) -> str:
         Returns:
             A ToolImpl instance.
         """
-
-        return cls(
-            name=tool.name,
-            description=tool.description,
-            callback=tool.run,
-            parameters=tool.parameters,
-        )
+        pass
 
     def _run(self, *args, **kwargs):
         return self.callback(*args, **kwargs)

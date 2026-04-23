@@ -26,9 +26,7 @@ def parse_content(chunk) -> (str, str):
         content: The content of the chunk.
         ret_data: The additional data of the chunk.
     """
-    content = chunk.choices[0].delta.content
-    ret_data = json.loads(json.dumps(chunk.json()))
-    return content, ret_data
+    pass
 
 
 class LiteLLM(BaseLLM):

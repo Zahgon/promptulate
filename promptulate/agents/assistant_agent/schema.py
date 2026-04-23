@@ -30,9 +30,7 @@ class Plan(AgentPlanResponse):
     )
 
     def get_next_task(self) -> Optional[Task]:
-        if self.next_task_id is None:
-            return None
-        return next((t for t in self.tasks if t.task_id == self.next_task_id), None)
+        pass
 
 
 class AgentReviseResponse(BaseModel):

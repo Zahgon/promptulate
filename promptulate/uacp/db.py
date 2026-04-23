@@ -123,11 +123,7 @@ class InMemoryTaskDB(TaskDB):
         return step
 
     def get_step(self, task_id: str, step_id: str) -> Step:
-        task = self.get_task(task_id)
-        step = next(filter(lambda s: s.task_id == task_id, task.steps), None)
-        if not step:
-            raise ValueError(f"Step {step_id} not found in task {task_id}")
-        return step
+        pass
 
     def update_step(self, task_id: str, step: Step) -> Step:
         task = self.get_task(task_id)
@@ -147,37 +143,13 @@ class InMemoryTaskDB(TaskDB):
         relative_path: Optional[str] = None,
         step_id: Optional[str] = None,
     ) -> Artifact:
-        artifact_id = str(uuid.uuid4())
-        artifact = Artifact(
-            artifact_id=artifact_id,
-            agent_created=agent_created,
-            file_name=file_name,
-            relative_path=relative_path,
-        )
-        task = self.get_task(task_id)
-        task.artifacts.append(artifact)
-
-        if step_id:
-            step = self.get_step(task_id, step_id)
-            step.artifacts.append(artifact)
-
-        return artifact
+        pass
 
     def get_artifact(self, task_id: str, artifact_id: str) -> Artifact:
-        task = self.get_task(task_id)
-        artifact = next(
-            filter(lambda a: a.artifact_id == artifact_id, task.artifacts), None
-        )
-        if not artifact:
-            raise ValueError(f"Artifact {artifact_id} not found in task {task_id}")
-        return artifact
+        pass
 
     def list_tasks(self) -> List[Task]:
-        return [task for task in self._tasks.values()]
+        pass
 
     def list_steps(self, task_id: str, status: Optional[Status] = None) -> List[Step]:
-        task = self.get_task(task_id)
-        steps = task.steps
-        if status:
-            steps = list(filter(lambda s: s.status == status, steps))
-        return steps
+        pass

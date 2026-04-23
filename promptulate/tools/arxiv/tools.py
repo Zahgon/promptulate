@@ -47,8 +47,7 @@ class ArxivQueryTool(Tool):
 
 
 def _init_arxiv_reference_tool_llm():
-    preset = "You are an Arxiv assistant whose task is to assist users in providing advice on academic papers. Your output can only follow the user's instructions, otherwise you will be punished."  # noqa: E501
-    return ChatOpenAI(default_system_prompt=preset, temperature=0)
+    pass
 
 
 class ArxivReferenceTool(Tool):
@@ -83,13 +82,7 @@ class ArxivReferenceTool(Tool):
         @record_time()
         def get_relevant_paper_info(keyword: str):
             """return paper related information from keyword"""
-            arxiv_query_tool = ArxivQueryTool()
-            specified_fields = ["entry_id", "title"]
-            queryset = arxiv_query_tool.run(
-                keyword, num_results=6, specified_fields=specified_fields
-            )
-            self.reference_string += queryset
-            self.reference_counter += 1
+            pass
 
         def analyze_query_string(query_string: str) -> List[str]:
             """Analyze `[query]: keyword1, keyword2, keyword3` type data to return
@@ -136,8 +129,7 @@ class ArxivReferenceTool(Tool):
 
 
 def _init_arxiv_summary_tool_llm():
-    preset = """You are an Arxiv assistant whose task is to assist users in providing advice and assistance on academic papers. Your output can only follow the user's instructions, otherwise you will be punished."""  # Noqa
-    return ChatOpenAI(default_system_prompt=preset, temperature=0)
+    pass
 
 
 class ArxivSummaryTool(Tool):
@@ -173,13 +165,7 @@ class ArxivSummaryTool(Tool):
 
         @broadcast_service.on_listen("ArxivSummaryTool.run.get_opinion")
         def get_opinion():
-            prompt = (
-                f"Based on the abstract of the paper below, please list the key insights from the paper and the lessons learned derived from it. Your output should be provided in bullet points ```{paper_summary}```"  # noqa
-                "Please use the following output format:\nKey insights:\n{Key insights in bullet points}\nLessons learned:\n{Lessons learned in bullet points},with each point separated by a hyphen `-`"  # noqa
-            )
-            opinion = self.llm(prompt)
-            self.summary_string += opinion + "\n"
-            self.summary_counter += 1
+            pass
 
         @broadcast_service.on_listen("ArxivSummaryTool.run.get_references")
         def get_references():
@@ -190,13 +176,7 @@ class ArxivSummaryTool(Tool):
 
         @broadcast_service.on_listen("ArxivSummaryTool.run.get_advice")
         def get_advice():
-            prompt = (
-                f"Based on the abstract of the paper below, please provide 3-5 suggestions related to its topics or potential future research directions. Your output should be provided in bullet points  ```{paper_summary}```"  # noqa
-                "Please use the following output format:\nRelated suggestions:\n{related suggestions in bullet points}, with each point separated by a hyphen `-`"  # noqa
-            )
-            opinion = self.llm(prompt)
-            self.summary_string += opinion + "\n"
-            self.summary_counter += 1
+            pass
 
         self.summary_counter = 0
         if re.match(r"\d{4}\.\d{5}(v\d+)?", query):

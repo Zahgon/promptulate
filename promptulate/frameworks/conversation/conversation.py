@@ -80,34 +80,20 @@ class Conversation(
         cls, conversation_id: Optional[str], values: Dict[str, Any]
     ) -> Optional[str]:
         """initialize self.conversation_id and memory.conversation_id"""
-        if not conversation_id:
-            return None
-
-        assert conversation_id.isdigit(), "conversation_id must a digit type string"
-        if "memory" in values and values["memory"]:
-            cls.memory.conversation_id = conversation_id
-        return conversation_id
+        pass
 
     @validator("memory", always=True)
     def init_memory(
         cls, memory: BaseChatMemory, values: Dict[str, Any]
     ) -> BaseChatMemory:
         """check whether exist conversation_id before initialize memory"""
-        if "conversation_id" in values and values["conversation_id"]:
-            memory.conversation_id = values["conversation_id"]
-        else:
-            values["conversation_id"] = memory.conversation_id
-            cls.conversation_id = memory.conversation_id
-        return memory
+        pass
 
     def predict(self, prompt: str, **kwargs) -> str:
         return self.run(prompt, **kwargs)
 
     def run_by_message_set(self, message_set: MessageSet, *args, **kwargs) -> str:
-        answer: BaseMessage = self.llm.predict(message_set, *args, **kwargs)
-        message_set.add_message(answer)
-        self.memory.save_message_set_to_memory(message_set)
-        return answer.content
+        pass
 
     def run(
         self, prompt: str, custom_system_prompt: bool = False, *args, **kwargs

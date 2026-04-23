@@ -90,18 +90,7 @@ class StreamIterator:
         Returns:
             Optional: The parsed chunk or None if the chunk is empty.
         """
-        content, ret_data = self.parse_content(chunk)
-        if content is None:
-            return None
-        if self.return_raw_response:
-            additional_kwargs: dict = ret_data
-            message = AssistantMessage(
-                content=content,
-                additional_kwargs=additional_kwargs,
-            )
-            return message
-
-        return content
+        pass
 
     def __next__(self) -> Union[str, BaseMessage]:
         """
@@ -141,7 +130,7 @@ class CompletionMessage(BaseMessage):
 
     @property
     def type(self) -> str:
-        return "completion"
+        pass
 
 
 class SystemMessage(BaseMessage):
@@ -150,7 +139,7 @@ class SystemMessage(BaseMessage):
     @property
     def type(self) -> str:
         """Type of the message, used for serialization."""
-        return "system"
+        pass
 
 
 class UserMessage(BaseMessage):
@@ -158,7 +147,7 @@ class UserMessage(BaseMessage):
 
     @property
     def type(self) -> str:
-        return "user"
+        pass
 
 
 class AssistantMessage(BaseMessage):
@@ -166,7 +155,7 @@ class AssistantMessage(BaseMessage):
 
     @property
     def type(self) -> str:
-        return "assistant"
+        pass
 
 
 MESSAGE_TYPE = {
@@ -244,12 +233,7 @@ class MessageSet:
                     {"role": "assistant", "content": "This is a message2."}
                 ]
         """
-        converted_messages = []
-        for message in self.messages:
-            converted_messages.append(
-                {"role": message.type, "content": message.content}
-            )
-        return converted_messages
+        pass
 
     def to_llm_prompt(self, llm_type: LLMType) -> Any:
         """Convert the MessageSet messages to specified llm prompt"""
@@ -263,19 +247,16 @@ class MessageSet:
     def string_messages(self) -> str:
         """Convert the message to a string type, it can be used as a prompt for OpenAI
         completion."""
-        string_result = ""
-        for message in self.messages:
-            string_result += f"{message.content}\n"
-        return string_result
+        pass
 
     def add_message(self, message: BaseMessage) -> None:
         self.messages.append(message)
 
     def add_completion_message(self, message: str) -> None:
-        self.messages.append(CompletionMessage(content=message))
+        pass
 
     def add_system_message(self, message: str) -> None:
-        self.messages.append(SystemMessage(content=message))
+        pass
 
     def add_user_message(self, message: str) -> None:
         self.messages.append(UserMessage(content=message))
@@ -327,23 +308,23 @@ def init_chat_message_history(
 
 
 def _to_openai_llm_prompt(message_set: MessageSet) -> str:
-    return message_set.string_messages
+    pass
 
 
 def _to_chat_openai_llm_prompt(message_set: MessageSet) -> List[Dict]:
-    return message_set.listdict_messages
+    pass
 
 
 def _to_ernie_bot_llm_prompt(message_set: MessageSet) -> List[Dict]:
-    return message_set.listdict_messages
+    pass
 
 
 def _to_qian_fan_llm_prompt(message_set: MessageSet) -> List[Dict]:
-    return message_set.listdict_messages
+    pass
 
 
 def _to_zhipu_llm_prompt(message_set: MessageSet) -> List[Dict]:
-    return message_set.listdict_messages
+    pass
 
 
 _to_llm_prompt: Dict[LLMType, Callable] = {

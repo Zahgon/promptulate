@@ -56,21 +56,7 @@ def _get_llm(
     Returns:
         Return LLM instance.
     """
-    if (model or custom_llm) is None:
-        raise ValueError("model or custom_llm must be provided.")
-
-    if model and custom_llm:
-        raise ValueError("model and custom_llm can't be provided at the same time.")
-
-    if model_config and custom_llm:
-        raise ValueError(
-            "model_config and custom_llm can't be provided at the same time."
-        )
-
-    if custom_llm:
-        return custom_llm
-
-    return LLMFactory.build(model, model_config=model_config)
+    pass
 
 
 class AIChat:

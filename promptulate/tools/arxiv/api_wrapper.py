@@ -26,13 +26,10 @@ class ArxivQuerySet:
         return result
 
     def titles(self) -> List[str]:
-        titles: List[str] = []
-        for item in self.search.results():
-            titles.append(item.title)
-        return titles
+        pass
 
     def all(self) -> List[Dict]:
-        return self._data
+        pass
 
     def first(self) -> Optional[Dict]:
         if len(self._data) == 0:
@@ -59,14 +56,7 @@ class ArxivAPIWrapper(BaseModel):
     @root_validator(skip_on_failure=True)
     def validate_environment(cls, values: Dict) -> Dict:
         """Validate that python package exists in environment."""
-        try:
-            import arxiv  # noqa
-        except ImportError:
-            raise ValueError(
-                "Could not import arxiv python package. "
-                "Please install it with `pip install arxiv`."
-            )
-        return values
+        pass
 
     def _query(
         self,
@@ -142,5 +132,4 @@ class ArxivAPIWrapper(BaseModel):
         return ArxivQuerySet(search).all()
 
     def download_pdf(self, id_list: List[str]) -> str:
-        paper = next(arxiv.Search(id_list=id_list).results())
-        return paper.download_pdf()
+        pass

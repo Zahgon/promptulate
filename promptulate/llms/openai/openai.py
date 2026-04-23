@@ -84,13 +84,10 @@ class BaseOpenAI(BaseLLM, ABC):
     def api_key(self):
         """Select api key to use. private_api_key, openai_api_key, key_pool key is
         optional."""
-        if self.enable_private_api_key and self.private_api_key != "":
-            return self.private_api_key
-        return pne_config.get_openai_api_key(self.model)
+        pass
 
     def set_private_api_key(self, value: str):
-        self.enable_private_api_key = True
-        self.private_api_key = value
+        pass
 
 
 class OpenAI(BaseOpenAI):

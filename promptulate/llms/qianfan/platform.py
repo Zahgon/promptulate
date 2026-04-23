@@ -30,9 +30,7 @@ def parse_content(chunk) -> (str, str):
         content: The content of the chunk.
         ret_data: The additional data of the chunk.
     """
-    content = chunk["result"]
-    ret_data = chunk["body"]
-    return content, ret_data
+    pass
 
 
 class QianFan(BaseLLM, ABC):

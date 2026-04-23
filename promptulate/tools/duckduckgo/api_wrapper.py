@@ -19,14 +19,7 @@ class DuckDuckGoSearchAPIWrapper(BaseModel):
     @root_validator(skip_on_failure=True)
     def validate_environment(cls, values: Dict) -> Dict:
         """Validate that python package exists in environment."""
-        try:
-            from duckduckgo_search import DDGS  # noqa
-        except ImportError:
-            raise ValueError(
-                "Could not import duckduckgo-search python package. "
-                "Please install it with `pip install duckduckgo-search`."
-            )
-        return values
+        pass
 
     def query(
         self, keyword: str, num_results: Optional[int] = None, **kwargs
